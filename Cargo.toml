@@ -1,0 +1,14 @@
+[package]
+name = "ttd-core"
+version = "0.4.3"
+edition = "2021"
+rust-version = "1.74"
+license = "MIT"
+
+[lib]
+name = "ttd_core"
+path = "rust/src/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.26", features = ["extension-module"] }

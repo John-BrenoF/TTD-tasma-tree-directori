@@ -1,0 +1,26 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "ttd"
+version = "0.4.3"
+description = "Fast directory trees with a Rust core and Python CLI"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "TTD contributors"}]
+dependencies = []
+
+[project.scripts]
+ttd = "ttd.cli.main:main"
+
+[tool.maturin]
+module-name = "ttd.ttd_core"
+bindings = "pyo3"
+manifest-path = "Cargo.toml"
+features = ["pyo3/extension-module"]
+strip = true
+
+python-source = "src"
+python-packages = ["ttd"]
